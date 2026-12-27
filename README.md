@@ -35,8 +35,9 @@ the repository, and deploys it to GitHub Pages. It runs:
 - by hand (Actions → publish → Run workflow), e.g. after changing a
   release's assets.
 
-Each project also gets a page, `<package>/`, linked from the index: its
-README and its manual pages (files named `<name>.<section>` in a `man`
+Each project also gets a page, `<package>/`, linked from the index: an
+optional documentation link (a third column in `sources.txt`), its README
+and its manual pages (files named `<name>.<section>` in a `man`
 directory), rendered to HTML by [`project-pages.sh`](project-pages.sh).
 Both come from the project's default branch as of the last publish run,
 so they may be ahead of the packaged version. [`site.css`](site.css)

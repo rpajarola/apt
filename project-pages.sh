@@ -56,7 +56,7 @@ mkdir -p "$OUT"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-grep -v '^#' "$SOURCES" | while read -r repo pkg; do
+grep -v '^#' "$SOURCES" | while read -r repo pkg docs _; do
   [ -n "$repo" ] || continue
   echo "project-pages.sh: $pkg ($repo)"
   dir="$OUT/$pkg"
@@ -106,7 +106,12 @@ grep -v '^#' "$SOURCES" | while read -r repo pkg; do
     page_head "$pkg" "../" "$NAME apt repository"
     echo "<h1>$pkg</h1>"
     [ -n "$desc" ] && echo "<p class=\"muted\">$desc</p>"
-    echo "<p><a href=\"https://github.com/$repo\">GitHub</a> &middot; <a href=\"https://github.com/$repo/releases\">releases</a>${tag:+ (latest: $tag)}</p>"
+    docs_link=""
+    if [ -n "$docs" ]; then
+      docs_esc=$(printf '%s' "$docs" | esc)
+      docs_link="<a href=\"$docs_esc\">Documentation</a> &middot; "
+    fi
+    echo "<p>${docs_link}<a href=\"https://github.com/$repo\">GitHub</a> &middot; <a href=\"https://github.com/$repo/releases\">releases</a>${tag:+ (latest: $tag)}</p>"
     cat <<HTML
 <h2>Install</h2>
 <pre>

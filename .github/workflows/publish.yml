@@ -33,7 +33,7 @@ jobs:
         run: |
           [ -n "$FROM" ] && echo "triggered by a release of $FROM"
           mkdir debs
-          grep -v '^#' sources.txt | while read -r repo pkg; do
+          grep -v '^#' sources.txt | while read -r repo pkg _; do
             [ -n "$repo" ] || continue
             gh release list -R "$repo" --limit 1000 --exclude-drafts --json tagName --jq '.[].tagName' |
               while read -r tag; do

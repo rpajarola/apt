@@ -1,8 +1,9 @@
 # The GitHub repositories whose releases' .deb assets go into the apt
-# repository, one per line, with the name of the package each builds.
+# repository, one per line, with the name of the package each builds and
+# an optional URL for its documentation site.
 # Only .debs of that package are taken, so older releases built under
 # another name (tme and gxemul before 1.0.0) are left out.
 rpajarola/gobootd gobootd
 rpajarola/tme tme-rp
-rpajarola/gxemul gxemul-rp
+rpajarola/gxemul gxemul-rp https://rpajarola.github.io/gxemul/
 rpajarola/mirrortools mirrortools
